@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fatality Argumentos by A.N.O.N</title>
+
+<style>
+/* =========================== */
+/* ESTILO GERAL DO SITE        */
+/* =========================== */
+
+:root {
+  --cor-fundo: #0a0a0f;
+  --cor-texto: #ffffff;
+  --cor-azul: #3da9fc;
+  --cor-painel: #11111a;
+  --cor-borda: #2a2a33;
+}
+
+/* Tema claro */
+.light {
+  --cor-fundo: #f4f4f8;
+  --cor-texto: #000000;
+  --cor-azul: #0055ff;
+  --cor-painel: #ffffff;
+  --cor-borda: #cccccc;
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Banner fixo */
+#banner {
+  width: 100%;
+  padding: 18px;
+  background: var(--cor-azul);
+  color: black;
+  font-weight: bold;
+  text-align: center;
+  font-size: 22px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+}
+
+/* Container geral */
+.container {
+  margin-top: 90px;
+  padding: 20px;
+}
+
+/* Cards */
+.card {
+  background: var(--cor-painel);
+  border: 2px solid var(--cor-borda);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+/* Botões padrão */
+button {
+  background: var(--cor-azul);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  opacity: 0.8;
+}
+
+/* Inputs */
+input, select {
+  padding: 10px;
+  width: 90%;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-painel);
+  color: var(--cor-texto);
+}
+
+/* Aba ativa */
+.aba-selecionada {
+  border-bottom: 3px solid var(--cor-azul);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-around;
+  background: #00000080;
+  padding: 12px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+.nav button {
+  width: 25%;
+}
+
+/* Esconde telas */
+.tela {
+  display: none;
+}
+
+/* Mostra telas */
+.tela.ativa {
+  display: block;
+}
+
+/* Argumentos comunidade */
+.arg-item {
+  background: #1a1a22;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #333;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================== -->
+<!-- BANNER SUPERIOR             -->
+<!-- =========================== -->
+<div id="banner">Fatality Argumentos by A.N.O.N</div>
+
+<div class="container">
+
+<!-- =========================== -->
+<!-- TELA LOGIN / CADASTRO (VISUAL) -->
+<!-- =========================== -->
+<div id="tela-login" class="tela ativa">
+  <div class="card">
+    <h2>Entrar</h2>
+    <input id="emailLogin" placeholder="E-mail" />
+    <br><br>
+    <input id="senhaLogin" placeholder="Senha" type="password" />
+    <br><br>
+    <button onclick="loginFake()">Entrar</button>
+    <br><br>
+    <p>Ainda não tem conta?</p>
+    <button onclick="mudarTela('tela-cadastro')">Criar Conta</button>
+  </div>
+</div>
+
+<div id="tela-cadastro" class="tela">
+  <div class="card">
+    <h2>Criar Conta</h2>
+    <input id="emailCadastro" placeholder="E-mail" />
+    <br><br>
+    <input id="senhaCadastro" placeholder="Senha" type="password" />
+    <br><br>
+    <select id="paisCadastro">
+      <option>Brasil</option>
+      <option>Estados Unidos</option>
+      <option>Japão</option>
+      <option>Portugal</option>
+      <option>Argentina</option>
+    </select>
+    <br><br>
+    <button onclick="cadastroFake()">Criar Conta</button>
+    <br><br>
+    <button onclick="mudarTela('tela-login')">Voltar</button>
+  </div>
+</div>
+
+<!-- =========================== -->
+<!-- TELA PRINCIPAL – GERADOR    -->
+<!-- =========================== -->
+<div id="tela-gerador" class="tela">
+  <div class="card">
+    <h2>Gerador de Argumentos</h2>
+
+    <textarea id="entradaArgumento" rows="4" placeholder="Digite o argumento do seu amigo..."></textarea>
+    <br><br>
+
+    <h3>Escolha uma Aura:</h3>
+    <label><input type="radio" name="aura" value="debochada" checked> Debochada</label><br>
+    <label><input type="radio" name="aura" value="afiada"> Afiada</label><br>
+    <label><input type="radio" name="aura" value="caótica"> Caótica</label><br>
+
+    <br>
+    <button onclick="gerarArgumento()">Gerar Fatality</button>
+
+    <div id="resultado" style="margin-top:20px; white-space:pre-line;"></div>
+  </div>
+</div>
+
+<!-- =========================== -->
+<!-- COMUNIDADE                  -->
+<!-- =========================== -->
+<div id="tela-comunidade" class="tela">
+  <div class="card">
+    <h2>Argumentos da Comunidade</h2>
+
+    <textarea id="comunidadeInput" rows="2" placeholder="Poste um argumento curto (não copiável)..."></textarea>
+    <br><br>
+    <button onclick="postarArgumento()">Postar</button>
+    <br><br>
+
+    <div id="lista-comunidade"></div>
+  </div>
+</div>
+
+<!-- =========================== -->
+<!-- PLANOS                      -->
+<!-- =========================== -->
+<div id="tela-planos" class="tela">
+  <div class="card">
+    <h2>Planos</h2>
+
+    <div class="card">
+      <h3>FREE – R$0</h3>
+      <p>• 6 argumentos por dia</p>
+      <p>• 1 aura (Debochada)</p>
+    </div>
+
+    <div class="card">
+      <h3>PRO – R$25</h3>
+      <p>• Sem anúncios</p>
+      <p>• 2 auras</p>
+      <button>Assinar PRO</button>
+    </div>
+
+    <div class="card">
+      <h3>PREMIUM – R$50</h3>
+      <p>• Tudo do PRO</p>
+      <p>• + aura extra</p>
+      <button>Assinar PREMIUM</button>
+    </div>
+
+    <div class="card">
+      <h3>ULTRA – R$75</h3>
+      <p>• Todas as auras</p>
+      <p>• Respostas mais afiadas</p>
+      <button>Assinar ULTRA</button>
+    </div>
+  </div>
+</div>
+
+</div> <!-- fim container -->
+
+<!-- =========================== -->
+<!-- MENU INFERIOR               -->
+<!-- =========================== -->
+<div class="nav">
+  <button onclick="mudarTela('tela-gerador')">Gerar</button>
+  <button onclick="mudarTela('tela-comunidade')">Comunidade</button>
+  <button onclick="mudarTela('tela-planos')">Planos</button>
+  <button onclick="mudarTela('tela-login')">Conta</button>
+</div>
+
+<!-- =========================== -->
+<!-- JAVASCRIPT                  -->
+<!-- =========================== -->
+<script>
+
+// ===============================
+// MUDA ENTRE TELAS
+// ===============================
+function mudarTela(id){
+  document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa"));
+  document.getElementById(id).classList.add("ativa");
+}
+
+// ===============================
+// LOGIN FAKE (SEGURO)
+// ===============================
+function loginFake(){
+  alert("Login visual ativado! (Login real será adicionado depois pela sua mãe com Firebase.)");
+  mudarTela("tela-gerador");
+}
+
+// ===============================
+function cadastroFake(){
+  alert("Cadastro visual criado! (Cadastro real será adicionado com Firebase.)");
+  mudarTela("tela-login");
+}
+
+// ===============================
+// GERADOR DE ARGUMENTOS
+// ===============================
+function gerarArgumento(){
+  let entrada = document.getElementById("entradaArgumento").value;
+  let aura = document.querySelector("input[name='aura']:checked").value;
+
+  if(!entrada){
+    alert("Digite um argumento para responder!");
+    return;
+  }
+
+  let resposta = "";
+
+  if(aura === "debochada"){
+    resposta = "Nossa… esse argumento aí escorregou sozinho. Tenta de novo, campeão.\n\nVocê disse: \"" + entrada + "\"\nEu digo: Fatality debochado aplicado.";
+  }
+  if(aura === "afiada"){
+    resposta = "Corte limpo. Preciso mesmo responder isso?\n\n\"" + entrada + "\"\nConsidera esse argumento oficialmente destruído.";
+  }
+  if(aura === "caótica"){
+    resposta = "HAHAHAHA! Isso aí foi tão ruim que eu nem preciso terminar.\n\n\"" + entrada + "\"\nCaos implantado. Fatality!";
+  }
+
+  document.getElementById("resultado").innerText = resposta;
+}
+
+// ===============================
+// COMUNIDADE (LOCALSTORAGE)
+// ===============================
+function postarArgumento(){
+  let texto = document.getElementById("comunidadeInput").value;
+  if(!texto){
+    alert("Escreva algo antes de postar.");
+    return;
+  }
+
+  let lista = JSON.parse(localStorage.getItem("comunidade") || "[]");
+  lista.push(texto);
+  localStorage.setItem("comunidade", JSON.stringify(lista));
+
+  document.getElementById("comunidadeInput").value = "";
+  renderizarComunidade();
+}
+
+function renderizarComunidade(){
+  let lista = JSON.parse(localStorage.getItem("comunidade") || "[]");
+  let div = document.getElementById("lista-comunidade");
+  div.innerHTML = "";
+  lista.forEach(item => {
+    div.innerHTML += `<div class='arg-item'>${item}</div>`;
+  });
+}
+
+renderizarComunidade();
+
+</script>
+
+</body>
+</html>
